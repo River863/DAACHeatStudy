@@ -12,15 +12,24 @@ st.write("Upload your CSV or Excel file to view surface temperature figures.")
 
 uploaded_file = st.file_uploader("Upload CSV or Excel file", type=["csv", "xlsx", "xls"])
 
-if uploaded_file is None:
+use_demo = st.checkbox("Use fictional demonstration data", value=uploaded_file is None)
+if uploaded_file is None and not use_demo:
     st.info("Upload your data file to begin.")
     st.stop()
 
 
-if uploaded_file.name.endswith(".csv"):
-    df = pd.read_csv(uploaded_file)
-else:
-    df = pd.read_excel(uploaded_file)
+try:
+    if use_demo:
+        from pathlib import Path
+        df = pd.read_csv(Path(__file__).parent / "examples" / "synthetic_surface_temperatures.csv")
+        st.warning("Fictional demonstration data — not research findings.")
+    elif uploaded_file.name.lower().endswith(".csv"):
+        df = pd.read_csv(uploaded_file)
+    else:
+        df = pd.read_excel(uploaded_file)
+except Exception as exc:
+    st.error(f"Unable to read input: {exc}")
+    st.stop()
 
 st.success("Data loaded successfully!")
 st.dataframe(df.head())
@@ -61,6 +70,17 @@ surface_cols = [
 ]
 
 surface_cols = [c for c in surface_cols if c in df.columns]
+if not surface_cols:
+    st.error("No recognized surface-temperature columns found.")
+    st.stop()
+if "unit" in df.columns:
+    units = df["unit"].astype(str).str.strip().str.upper().str.replace("°", "", regex=False)
+    if not units.isin(["F", "C"]).all():
+        st.error("Temperature units must be F or C.")
+        st.stop()
+else:
+    units = pd.Series("F", index=df.index)
+    st.caption("No unit column supplied; assuming Fahrenheit.")
 
 if "date" in df.columns:
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
@@ -74,6 +94,7 @@ for col in ["ambient_temp"] + surface_cols:
             .str.strip()
         )
         df[col] = pd.to_numeric(df[col], errors="coerce")
+        df.loc[units.eq("C"), col] = df.loc[units.eq("C"), col] * 9 / 5 + 32
 
 if "time" in df.columns:
     df["time"] = df["time"].astype(str).str.strip().str.lower()
@@ -106,6 +127,9 @@ surface_names = {
 
 long_df["surface"] = long_df["surface"].map(surface_names)
 long_df = long_df.dropna(subset=["surface", "surface_temp"])
+if long_df.empty:
+    st.error("No valid numeric surface temperatures found.")
+    st.stop()
 
 
 def style_figure(fig):
@@ -274,6 +298,9 @@ if figure_choice == "1. Average Surface Temperature Bar Chart":
 
 elif figure_choice == "2. Surface Temperature by Time of Day":
     title = "Surface Temperature by Time of Day"
+    if "time" not in long_df or long_df["time"].dropna().empty:
+        st.warning("No recognized time-of-day values available.")
+        st.stop()
 
     summary = (
         long_df.groupby(["time", "surface"], as_index=False)["surface_temp"]
