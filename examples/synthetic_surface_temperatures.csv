@@ -1,0 +1,7 @@
+date,time_of_day,ambient_air_temperature,cloud_cover,wind_speed,black_aggregate_asphalt,light_gray_aggregate,2_coats_white_cooling_sealant,4_coats_white_cooling_sealant,dirt,vegetation
+2026-07-01,8a,72,Clear,Light,80,76,73,71,75,70
+2026-07-01,3p,92,Clear,Light,130,113,103,98,110,88
+2026-07-01,7p,81,Clear,Light,96,89,85,82,88,78
+2026-07-02,8a,74,Partial,Light,82,78,75,73,77,72
+2026-07-02,3p,94,Clear,Light,134,116,105,100,112,90
+2026-07-02,7p,83,Clear,Light,98,91,87,84,90,80
