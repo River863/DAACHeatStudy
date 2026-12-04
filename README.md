@@ -1,28 +1,27 @@
-# DAAC Heat Study | Environmental Data Science
+# Surface Temperature Analytics Dashboard
 
-Research project exploring urban heat and microclimate differences between vegetated and non-vegetated locations in Southern California.
+A Python and Streamlit application for exploratory analysis of field measurements of surface temperature, developed in the context of community-based environmental research.
 
-**Researcher:** Shukerrah Palmer  
-**Focus:** Urban heat, environmental justice, environmental sensor data, GIS, and reproducible analysis.
+## What the application does
+- Imports CSV and Excel measurements using pandas.
+- Normalizes column names, parses dates and numeric temperatures, and reshapes wide measurements into tidy long-form data.
+- Compares asphalt, light gray aggregate, cooling sealant treatments, dirt and vegetation.
+- Calculates mean temperatures, time-of-day summaries and observed temperature ranges.
+- Produces interactive Plotly bar charts and box plots, descriptive summaries and downloadable JPEG figures.
 
-## Research context
-This repository is associated with community-based environmental research. Temperature observations from HOBO sensors and geospatial context inform the study of neighborhood heat exposure.
+## Run locally
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Planned public portfolio deliverables
-- Reproducible data cleaning and quality-control workflow
-- Exploratory temperature visualizations and documented comparisons
-- Spatial context using GIS / land-cover data
-- Baseline statistical model and an evaluated machine-learning model, **if suitable approved data are available**
-- Plain-language interpretation and limitations
+Upload `examples/synthetic_surface_temperatures.csv` to explore the workflow without using confidential field observations. The example values are fictional and must not be interpreted as research findings. Input temperatures must be in Fahrenheit.
 
-## Current status
-**Portfolio documentation in progress.** This README describes the research direction, not a claim that a machine-learning model or published dataset is already available.
-
-## Data and ethics
-Original community research data, precise sensor locations, and partner materials will not be shared publicly without appropriate permission. Public examples may use open or synthetic data and will be labeled accordingly.
+## Research context and limitations
+The dashboard supports descriptive surface-temperature analysis, not causal inference, spatial prediction or machine learning. Differences may reflect weather, sampling times and site conditions. This application is distinct from the graduate HOBO air-temperature study. Original community data and precise monitoring locations are not included.
 
 ## Tools
-Python, R, GIS, Excel, and HOBOware (used across the research workflow; individual scripts and reproducible examples will be documented as they are added).
+Python, pandas, Streamlit, Plotly.
 
-## Contact
-[GitHub profile](https://github.com/River863)
+## Research portfolio
+https://shukerrah-research-portfolio.vercel.app/
